@@ -1,0 +1,28 @@
+{
+  "name": "roblox-mcp",
+  "version": "0.1.0",
+  "description": "Roblox MCP server — 让 AI 通过 Model Context Protocol 操控 Roblox 游戏（执行 Lua、触发 Remote、读取状态）",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "roblox-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
