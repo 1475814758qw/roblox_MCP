@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "roblox": {
+      "command": "node",
+      "args": ["/workspaces/roblox_MCP/dist/index.js"],
+      "env": {
+        "PORT": "8080"
+      }
+    }
+  }
+}
