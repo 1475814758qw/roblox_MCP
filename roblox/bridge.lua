@@ -160,7 +160,7 @@ local function getState()
         player = lp and lp.Name or nil,
         userId = lp and lp.UserId or nil,
         time = os.time(),
-        executor = identify or "unknown",
+        executor = "roblox-mcp-bridge",
     }
 end
 
