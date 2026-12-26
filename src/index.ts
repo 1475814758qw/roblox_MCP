@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import express from "express";
-import { pollCommand, submitResult, reportState } from "./bridge.js";
+import { pollCommand, submitResult, reportState, enqueueCommand, getResult } from "./bridge.js";
 import { TOOLS, handleTool, bridgeStatus } from "./tools.js";
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -56,6 +56,27 @@ app.post("/state", (req, res) => {
 // 健康检查 / 运行状态
 app.get("/health", (_req, res) => {
   res.json({ ok: true, bridge: bridgeStatus() });
+});
+
+// AI 直接下发命令（HTTP 调用，无需 MCP 客户端 / Kimi）
+app.post("/command", (req, res) => {
+  const { type, payload, timeout } = req.body ?? {};
+  if (typeof type !== "string") {
+    res.status(400).json({ error: "缺少 type（如 execute_lua / fire_remote / get_state / ping）" });
+    return;
+  }
+  const id = enqueueCommand(type, payload ?? {}, typeof timeout === "number" ? timeout : undefined);
+  res.json({ id, type });
+});
+
+// 查询命令执行结果（executor 回传后可见）
+app.get("/result/:id", (req, res) => {
+  const r = getResult(req.params.id);
+  if (!r) {
+    res.status(404).json({ error: "未知命令 id" });
+    return;
+  }
+  res.json(r);
 });
 
 // ---------------------------------------------------------------------------
